@@ -93,10 +93,10 @@ class Database
                 || $pass && preg_match($placeholderPattern, $pass);
 
             if ($host && $dbname && $user && !$allPlaceholders) {
-                            $dsn = "pgsql:host={$host};port={$port};dbname={$dbname};user={$user};password={$pass};sslmode={$sslmode}";
-                        } elseif ($isPlaceholderDsn) {
-                            // Placeholder DSN detected but no valid individual vars -> clear to trigger SQLite fallback
-                            $dsn = '';
+                $dsn = "pgsql:host={$host};port={$port};dbname={$dbname};user={$user};password={$pass};sslmode={$sslmode}";
+            } elseif ($isPlaceholderDsn) {
+                // Placeholder DSN detected but no valid individual vars -> clear to trigger SQLite fallback
+                $dsn = '';
                         }
         }
 
@@ -121,7 +121,13 @@ class Database
 
         // PostgreSQL-specific options
         if ($isPostgres) {
+            $options[PDO::ATTR_EMULATE_PREPARES] = true; // pgbouncer does not support prepared statements
             $options[PDO::ATTR_PERSISTENT] = true; // Reuse connections in serverless
+        }
+
+        // SQLite-specific options
+        if (!$isPostgres) {
+            $options[PDO::ATTR_STRINGIFY_FETCHES] = false;
         }
 
         // Username/password: use parsed values from URL DSN if available, fallback to env vars
