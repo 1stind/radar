@@ -2,7 +2,7 @@
 FROM php:8.2-fpm-alpine
 
 # Build cache bust
-ARG CACHEBUST=17
+ARG CACHEBUST=18
 RUN echo "Cache bust: $CACHEBUST"
 
 # Install nginx and PHP extensions
