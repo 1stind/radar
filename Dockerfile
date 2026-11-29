@@ -2,7 +2,7 @@
 FROM php:8.2-fpm-alpine
 
 # Build cache bust
-ARG CACHEBUST=15
+ARG CACHEBUST=16
 RUN echo "Cache bust: $CACHEBUST"
 
 # Install nginx and PHP extensions
@@ -31,6 +31,14 @@ RUN echo "extension=pdo_pgsql" >> /usr/local/etc/php/php.ini \
 
 # Also ensure PHP_INI_SCAN_DIR includes conf.d for other extensions
 ENV PHP_INI_SCAN_DIR=/usr/local/etc/php/conf.d:/usr/local/etc/php/conf.d
+
+# Verify php.ini has extensions before commit
+RUN echo "=== VERIFICATION: php.ini extensions ===" \
+    && grep -E "extension=pdo_pgsql|extension=pgsql" /usr/local/etc/php/php.ini \
+    && echo "=== VERIFICATION: php -m at build end ===" \
+    && php -m | grep -E "pdo_pgsql|pgsql" \
+    && echo "=== VERIFICATION: extension_dir ===" \
+    && php -i | grep extension_dir
 
 # Install Composer
 COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
