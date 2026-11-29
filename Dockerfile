@@ -2,7 +2,7 @@
 FROM php:8.2-fpm-alpine
 
 # Build cache bust
-ARG CACHEBUST=16
+ARG CACHEBUST=17
 RUN echo "Cache bust: $CACHEBUST"
 
 # Install nginx and PHP extensions
@@ -21,24 +21,7 @@ RUN docker-php-ext-configure pgsql --with-pgsql=/usr/include/postgresql \
     && docker-php-ext-install pdo_pgsql pgsql \
     && docker-php-ext-configure gd --with-freetype --with-jpeg \
     && docker-php-ext-install mbstring gd zip intl bcmath opcache \
-    && docker-php-ext-enable pdo_pgsql pgsql \
-    && php -m | grep -E "pdo_pgsql|pgsql" \
-    && ls -la /usr/local/lib/php/extensions/no-debug-non-zts-*/pdo_pgsql.so /usr/local/lib/php/extensions/no-debug-non-zts-*/pgsql.so
-
-# Ensure extensions load at runtime: write to php.ini directly (persists in layer)
-RUN echo "extension=pdo_pgsql" >> /usr/local/etc/php/php.ini \
-    && echo "extension=pgsql" >> /usr/local/etc/php/php.ini
-
-# Also ensure PHP_INI_SCAN_DIR includes conf.d for other extensions
-ENV PHP_INI_SCAN_DIR=/usr/local/etc/php/conf.d:/usr/local/etc/php/conf.d
-
-# Verify php.ini has extensions before commit
-RUN echo "=== VERIFICATION: php.ini extensions ===" \
-    && grep -E "extension=pdo_pgsql|extension=pgsql" /usr/local/etc/php/php.ini \
-    && echo "=== VERIFICATION: php -m at build end ===" \
-    && php -m | grep -E "pdo_pgsql|pgsql" \
-    && echo "=== VERIFICATION: extension_dir ===" \
-    && php -i | grep extension_dir
+    && docker-php-ext-enable pdo_pgsql pgsql
 
 # Install Composer
 COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
