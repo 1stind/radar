@@ -29,11 +29,11 @@ class Database
             self::$instance = new PDO($dsn, $config['username'] ?? null, $config['password'] ?? null, $options);
             return self::$instance;
         } catch (PDOException $e) {
-            // In production, don't expose details
-            $message = ($_ENV['APP_DEBUG'] ?? false) ? $e->getMessage() : 'Database connection failed';
-            error_log('DB Connection Error: ' . $e->getMessage());
-            die($message);
-        }
+                    // In production, don't expose details
+                    $message = ($_ENV['APP_DEBUG'] ?? false) ? $e->getMessage() : 'Database connection failed';
+                    error_log('DB Connection Error: ' . $e->getMessage());
+                    throw new PDOException($message, 0, $e);
+                }
     }
 
     /**
