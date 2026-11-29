@@ -27,10 +27,6 @@ health.php
 diagnose.php
 api-serverless-old/
 
-# Docker (container deployment needs these for build)
-Dockerfile
-.dockerignore
-docker-compose*.yml
-compose*.json
-!vercel.json
-!.vercelignore
+# Docker build files MUST be deployed (container service builds from them)
+!Dockerfile
+!.dockerignore
