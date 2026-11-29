@@ -40,7 +40,7 @@ class Database
      * Get database configuration from environment variables
      * Priority: DB_DSN (full DSN) > individual DB_* vars > SQLite fallback (local only)
      */
-    private static function getConfig(): array
+    public static function getConfig(): array
     {
         if (self::$config !== null) {
             return self::$config;
