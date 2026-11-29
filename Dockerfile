@@ -2,7 +2,7 @@
 FROM php:8.2-fpm-alpine
 
 # Build cache bust
-ARG CACHEBUST=13
+ARG CACHEBUST=14
 RUN echo "Cache bust: $CACHEBUST"
 
 # Install nginx and PHP extensions
@@ -23,7 +23,9 @@ RUN docker-php-ext-configure pgsql --with-pgsql=/usr/include/postgresql \
     && docker-php-ext-install mbstring gd zip intl bcmath opcache \
     && docker-php-ext-enable pdo_pgsql pgsql \
     && echo "extension=pdo_pgsql" > /usr/local/etc/php/conf.d/docker-php-ext-pdo_pgsql.ini \
-    && echo "extension=pgsql" > /usr/local/etc/php/conf.d/docker-php-ext-pgsql.ini
+    && echo "extension=pgsql" > /usr/local/etc/php/conf.d/docker-php-ext-pgsql.ini \
+    && php -m | grep -E "pdo_pgsql|pgsql" \
+    && ls -la /usr/local/lib/php/extensions/no-debug-non-zts-*/pdo_pgsql.so /usr/local/lib/php/extensions/no-debug-non-zts-*/pgsql.so
 
 # Install Composer
 COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
