@@ -23,8 +23,6 @@ README_MIGRATION.md
 SECRETS_SETUP.md
 Layout*
 *.md
-health.php
-diagnose.php
 api-serverless-old/
 
 # Docker build files MUST be deployed (container service builds from them)
