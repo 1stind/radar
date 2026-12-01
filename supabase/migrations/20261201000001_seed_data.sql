@@ -101,7 +101,9 @@ INSERT INTO videos (title, slug, category, excerpt, description, embed_url, publ
     'coldplay-jakarta-2024-full-concert-highlights',
     'Musik',
     'Rekaman highlight 15 menit dari konser Coldplay di GBK: Fix You, Yellow, Viva La Vida, dan momen emosional Chris Martin bicara Indonesia.',
-    'Video ini mengumpulkan momen-momen terbaik dari konser Coldplay "Music of the Spheres World Tour" di Gelora Bung Karno, Jakarta, 15 November 2024. Terdapat: pembukaan dengan Higher Power, momen emosional Fix You dengan xylobands, Yellow yang dinyanyikan seluruh penonton, Viva La Vida dengan konfeti, dan penutup Coloratura.\n\nKualitas video: 4K HDR. Audio: stereo board mix.',
+    'Video ini mengumpulkan momen-momen terbaik dari konser Coldplay "Music of the Spheres World Tour" di Gelora Bung Karno, Jakarta, 15 November 2024. Terdapat: pembukaan dengan Higher Power, momen emosional Fix You dengan xylobands, Yellow yang dinyanyikan seluruh penonton, Viva La Vida dengan konfeti, dan penutup Coloratura.
+
+Kualitas video: 4K HDR. Audio: stereo board mix.',
     'https://www.youtube.com/embed/dQw4w9WgXcQ',
     '2024-11-17 12:00:00+07',
     'https://img.youtube.com/vi/dQw4w9WgXcQ/maxresdefault.jpg',
@@ -114,7 +116,9 @@ INSERT INTO videos (title, slug, category, excerpt, description, embed_url, publ
     'behind-the-scenes-hindia-menari-dengan-bayangan-recording',
     'Wawancara',
     'Eksklusif: Proses rekam album terbaru Hindia di studio. Baskara berbagi cerita di balik lagu "Rasa", "Kembali", dan kolaborasi dengan Reza Artamevia.',
-    'Video behind the scenes lengkap penciptaan album "Menari dengan Bayangan". Termasuk: wawancara mendalam Baskara Putra, sesi rekam drums dengan Rama Michael, arrangesmen string oleh Orkestra Simfoni Nasional, dan momen emosional saat Baskara merekam vokal "Kembali" hanya dalam satu take.\n\nDurasi: 22 menit. Produksi: Radar Bising x Koloni Records.',
+    'Video behind the scenes lengkap penciptaan album "Menari dengan Bayangan". Termasuk: wawancara mendalam Baskara Putra, sesi rekam drums dengan Rama Michael, arrangesmen string oleh Orkestra Simfoni Nasional, dan momen emosional saat Baskara merekam vokal "Kembali" hanya dalam satu take.
+
+Durasi: 22 menit. Produksi: Radar Bising x Koloni Records.',
     'https://www.youtube.com/embed/dQw4w9WgXcQ',
     '2024-11-12 18:00:00+07',
     'https://img.youtube.com/vi/dQw4w9WgXcQ/maxresdefault.jpg',
@@ -127,7 +131,9 @@ INSERT INTO videos (title, slug, category, excerpt, description, embed_url, publ
     'festival-seni-yogyakarta-2024-opening-night',
     'Agenda',
     'Kolaborasi epik Orkestra Simfoni Nasional Indonesia dengan Senyawa dan penyanyi tradisional. Full performance 15 menit.',
-    'Rekaman penuh opening night Festival Seni Yogyakarta 2024 di Taman Budaya Yogyakarta. Kolaborasi istoris antara Orkestra Simfoni Nasional Indonesia (OSNI), grup eksperimental Senyawa, dan sindhen tradisional. Komposisi oleh Tony Prabowo.\n\nHighlight: perpaduan gamelan, kendang, instrumen simfonik, dan vocal extended technique Senyawa yang menciptakan lanskap suara yang tak pernah terdengar sebelumnya.',
+    'Rekaman penuh opening night Festival Seni Yogyakarta 2024 di Taman Budaya Yogyakarta. Kolaborasi istoris antara Orkestra Simfoni Nasional Indonesia (OSNI), grup eksperimental Senyawa, dan sindhen tradisional. Komposisi oleh Tony Prabowo.
+
+Highlight: perpaduan gamelan, kendang, instrumen simfonik, dan vocal extended technique Senyawa yang menciptakan lanskap suara yang tak pernah terdengar sebelumnya.',
     'https://www.youtube.com/embed/dQw4w9WgXcQ',
     '2024-11-06 20:00:00+07',
     'https://img.youtube.com/vi/dQw4w9WgXcQ/maxresdefault.jpg',
@@ -140,7 +146,9 @@ INSERT INTO videos (title, slug, category, excerpt, description, embed_url, publ
     'reality-club-live-prambanan-thinking-about-you-acoustic',
     'Musik',
     'Versi akustik spesial "Thinking About You" di kompleks Candi Prambanan saat matahari terbenam. Magic hour + indie pop = keajaiban.',
-    'Reality Club memainkan versi akustik "Thinking About You" di latar belakang Candi Prambanan saat golden hour. Arrangesmen khusus: hanya gitar akustik, keyboard, dan vocal harmony. Tidak ada drum, tidak ada bass — hanya melodi murni dan lirik yang menyentuh.\n\nVideo ini direkam dalam satu take tanpa editing audio. Suara angin, suara burung, dan gema candi jadi bagian dari performa.',
+    'Reality Club memainkan versi akustik "Thinking About You" di latar belakang Candi Prambanan saat golden hour. Arrangesmen khusus: hanya gitar akustik, keyboard, dan vocal harmony. Tidak ada drum, tidak ada bass — hanya melodi murni dan lirik yang menyentuh.
+
+Video ini direkam dalam satu take tanpa editing audio. Suara angin, suara burung, dan gema candi jadi bagian dari performa.',
     'https://www.youtube.com/embed/dQw4w9WgXcQ',
     '2024-10-30 17:30:00+07',
     'https://img.youtube.com/vi/dQw4w9WgXcQ/maxresdefault.jpg',
@@ -153,7 +161,9 @@ INSERT INTO videos (title, slug, category, excerpt, description, embed_url, publ
     'vinyl-hunting-blok-m-chrisye-original-press',
     'Budaya',
     'Jalan-jalan ke toko-toko vinyl legendaris di Blok M bersama kolektor senior. Tips membedakan original press vs reissue, dan harga pasar terkini.',
-    'Panduan lengkap vinyl hunting di Blok M, Jakarta. Mengunjungi: Aksara Records, Lokananta Jakarta, dan toko-toko tersembunyi di lorong-lorong Blok M Mall. Kolektor senior Budi (45) berbagi tips: cara cek matrix number, dead wax, label variation, dan kondisi sleeve/vinyl.\n\nBonus: temuan Chrisye "Badai Pasti Berlalu" original press 1977 kondisi mint — nilai pasar Rp15jt+. Video ini untuk pemula sampai kolektor advanced.',
+    'Panduan lengkap vinyl hunting di Blok M, Jakarta. Mengunjungi: Aksara Records, Lokananta Jakarta, dan toko-toko tersembunyi di lorong-lorong Blok M Mall. Kolektor senior Budi (45) berbagi tips: cara cek matrix number, dead wax, label variation, dan kondisi sleeve/vinyl.
+
+Bonus: temuan Chrisye "Badai Pasti Berlalu" original press 1977 kondisi mint — nilai pasar Rp15jt+. Video ini untuk pemula sampai kolektor advanced.',
     'https://www.youtube.com/embed/dQw4w9WgXcQ',
     '2024-10-22 15:00:00+07',
     'https://img.youtube.com/vi/dQw4w9WgXcQ/maxresdefault.jpg',
@@ -166,7 +176,9 @@ INSERT INTO videos (title, slug, category, excerpt, description, embed_url, publ
     'produksi-musik-ai-suno-logic-pro-workflow',
     'Teknologi',
     'Produsen Alam demo workflow: generate ide di Suno.ai, export stem, lanjut arrange di Logic Pro. Hasil: demo track siap mix dalam 30 menit.',
-    'Tutorial praktis: menggunakan Suno.ai untuk generate chord progression, melodi, dan arrangement dasar -> export sebagai MIDI/audio stems -> import ke Logic Pro -> replace virtual instrument, tambah human touch, mixing.\n\nAlam menunjukkan: prompt engineering untuk genre Indo-Dream Pop, cara handle hallucination AI, dan kapan harus stop generate dan mulai manual. Cocok untuk bedroom producer yang ingin percepat ide tanpa kehilangan kontrol kreatif.',
+    'Tutorial praktis: menggunakan Suno.ai untuk generate chord progression, melodi, dan arrangement dasar -> export sebagai MIDI/audio stems -> import ke Logic Pro -> replace virtual instrument, tambah human touch, mixing.
+
+Alam menunjukkan: prompt engineering untuk genre Indo-Dream Pop, cara handle hallucination AI, dan kapan harus stop generate dan mulai manual. Cocok untuk bedroom producer yang ingin percepat ide tanpa kehilangan kontrol kreatif.',
     'https://www.youtube.com/embed/dQw4w9WgXcQ',
     '2024-10-18 14:00:00+07',
     'https://img.youtube.com/vi/dQw4w9WgXcQ/maxresdefault.jpg',
