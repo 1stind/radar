@@ -22,6 +22,8 @@ jobs:
     env:
       SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
       SUPABASE_PROJECT_REF: ${{ secrets.SUPABASE_PROJECT_REF }}
+      # Transaction Pooler URL (port 6543, IPv4)
+      SUPABASE_POOLER_URL: ${{ secrets.SUPABASE_POOLER_URL }}
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -29,18 +31,18 @@ jobs:
       - name: Setup Supabase CLI
         uses: supabase/setup-cli@v1
         with:
-          version: latest
+          version: v1.192.0
 
       - name: List migrations
         run: |
-          supabase migration list --project-ref $SUPABASE_PROJECT_REF
+          supabase migration list --remote=$SUPABASE_POOLER_URL
 
       - name: Diff schema (dry-run preview)
         if: github.event.inputs.dry_run == 'true'
         run: |
-          supabase db diff --schema public --project-ref $SUPABASE_PROJECT_REF
+          supabase db diff --schema public --remote=$SUPABASE_POOLER_URL
 
       - name: Apply migrations
         if: github.event.inputs.apply == 'true' && github.event.inputs.dry_run == 'false'
         run: |
-          supabase migration up --project-ref $SUPABASE_PROJECT_REF
+          supabase migration up --remote=$SUPABASE_POOLER_URL
