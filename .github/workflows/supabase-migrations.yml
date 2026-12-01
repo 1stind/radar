@@ -35,12 +35,24 @@ jobs:
 
       - name: List migrations
         run: |
-          supabase migration list --db-url=$SUPABASE_POOLER_URL
+          # Use psql directly to avoid prepared statement issues with PgBouncer transaction pooler
+          psql "$SUPABASE_POOLER_URL" -c "SELECT version, name, statements FROM supabase_migrations.schema_migrations ORDER BY version;"
 
       - name: Diff schema (dry-run preview)
         if: github.event.inputs.dry_run == 'true'
         run: |
-          supabase db diff --schema public --db-url=$SUPABASE_POOLER_URL
+          # Use psql directly to show pending migrations (those not in schema_migrations)
+          psql "$SUPABASE_POOLER_URL" -c "
+            SELECT f.filename
+            FROM (
+              SELECT regexp_replace(filename, '\.sql$', '') AS version, filename
+              FROM pg_ls_dir('supabase/migrations') AS filename
+              WHERE filename LIKE '%.sql'
+            ) f
+            LEFT JOIN supabase_migrations.schema_migrations sm ON sm.version = f.version
+            WHERE sm.version IS NULL
+            ORDER BY f.version;
+          "
 
       - name: Apply migrations
         if: github.event.inputs.apply == 'true' && github.event.inputs.dry_run == 'false'
