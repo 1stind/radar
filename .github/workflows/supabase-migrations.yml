@@ -45,4 +45,8 @@ jobs:
       - name: Apply migrations
         if: github.event.inputs.apply == 'true' && github.event.inputs.dry_run == 'false'
         run: |
-          supabase migration up --db-url=$SUPABASE_POOLER_URL
+          # Use psql directly to avoid prepared statement issues with PgBouncer transaction pooler
+          for f in supabase/migrations/*.sql; do
+            echo "Applying $f"
+            psql "$SUPABASE_POOLER_URL" -v ON_ERROR_STOP=1 -f "$f"
+          done
