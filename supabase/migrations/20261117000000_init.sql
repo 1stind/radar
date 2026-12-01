@@ -34,7 +34,7 @@ EXCEPTION WHEN duplicate_object THEN NULL; END $$;
 -- ------------------------------------------------------------
 -- TABLE: users
 -- ------------------------------------------------------------
-CREATE TABLE users (
+CREATE TABLE IF NOT EXISTS users (
     id              BIGSERIAL PRIMARY KEY,
     user_id         TEXT NOT NULL UNIQUE,          -- '001', '002', ...
     full_name       TEXT NOT NULL,
@@ -50,7 +50,7 @@ CREATE INDEX idx_users_user_id ON users(user_id);
 -- ------------------------------------------------------------
 -- TABLE: articles
 -- ------------------------------------------------------------
-CREATE TABLE articles (
+CREATE TABLE IF NOT EXISTS articles (
     id                  BIGSERIAL PRIMARY KEY,
     title               TEXT NOT NULL,
     slug                TEXT NOT NULL UNIQUE,
@@ -79,7 +79,7 @@ CREATE INDEX idx_articles_published_at ON articles(published_at DESC);
 -- ------------------------------------------------------------
 -- TABLE: videos
 -- ------------------------------------------------------------
-CREATE TABLE videos (
+CREATE TABLE IF NOT EXISTS videos (
     id                  BIGSERIAL PRIMARY KEY,
     title               TEXT NOT NULL,
     slug                TEXT NOT NULL UNIQUE,
@@ -109,7 +109,7 @@ CREATE INDEX idx_videos_published_at ON videos(published_at DESC);
 -- ------------------------------------------------------------
 -- TABLE: login_logs
 -- ------------------------------------------------------------
-CREATE TABLE login_logs (
+CREATE TABLE IF NOT EXISTS login_logs (
     id                  BIGSERIAL PRIMARY KEY,
     portal              portal_type NOT NULL,      -- 'admin' or 'writer'
     username            TEXT NOT NULL,
@@ -127,7 +127,7 @@ CREATE INDEX idx_login_logs_success ON login_logs(success);
 -- ------------------------------------------------------------
 -- TABLE: settings (single-row)
 -- ------------------------------------------------------------
-CREATE TABLE settings (
+CREATE TABLE IF NOT EXISTS settings (
     id                          BIGSERIAL PRIMARY KEY,
     site_name                   TEXT NOT NULL DEFAULT 'Radar Bising',
     site_description            TEXT NOT NULL DEFAULT 'Platform Artikel & Video Musik Indonesia',
@@ -146,7 +146,7 @@ CREATE UNIQUE INDEX idx_settings_single_row ON settings((true));
 -- ------------------------------------------------------------
 -- TABLE: sessions (for custom PHP session handler)
 -- ------------------------------------------------------------
-CREATE TABLE sessions (
+CREATE TABLE IF NOT EXISTS sessions (
     id              CHAR(64) PRIMARY KEY,          -- PHP session ID (sha256 hex)
     data            BYTEA NOT NULL,                -- serialized session data
     expires_at      TIMESTAMPTZ NOT NULL
