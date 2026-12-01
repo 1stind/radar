@@ -35,14 +35,14 @@ jobs:
 
       - name: List migrations
         run: |
-          supabase migration list --remote=$SUPABASE_POOLER_URL
+          supabase migration list --db-url=$SUPABASE_POOLER_URL
 
       - name: Diff schema (dry-run preview)
         if: github.event.inputs.dry_run == 'true'
         run: |
-          supabase db diff --schema public --remote=$SUPABASE_POOLER_URL
+          supabase db diff --schema public --db-url=$SUPABASE_POOLER_URL
 
       - name: Apply migrations
         if: github.event.inputs.apply == 'true' && github.event.inputs.dry_run == 'false'
         run: |
-          supabase migration up --remote=$SUPABASE_POOLER_URL
+          supabase migration up --db-url=$SUPABASE_POOLER_URL
