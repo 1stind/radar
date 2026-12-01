@@ -52,7 +52,7 @@ class Database
         }
 
         // 1. Full DSN string (preferred for Supabase Transaction Pooler)
-        $dsn = getenv('DB_DSN') ?: $_ENV['DB_DSN'] ?? '';
+        $dsn = getenv('DB_DSN') ?: $_ENV['DB_DSN'] ?? getenv('DATABASE_URL') ?: $_ENV['DATABASE_URL'] ?? '';
 
         // If DSN is a URL (postgresql:// or postgres://), parse and convert to PDO pgsql format
         if ($dsn && (str_starts_with($dsn, 'postgresql://') || str_starts_with($dsn, 'postgres://'))) {
